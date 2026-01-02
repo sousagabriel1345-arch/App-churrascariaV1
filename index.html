@@ -3,29 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurante Cloud v9.0 ☁️</title>
+    <title>Restaurante Debug 🔧</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background-color: #1a1a1a; color: white; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding-bottom: 120px; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #1a1a1a; color: white; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
         .tela { background-color: #2d2d2d; padding: 20px; border-radius: 15px; width: 100%; max-width: 500px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); display: none; }
-        select, input, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: none; font-size: 16px; box-sizing: border-box; }
-        button { background-color: #e67e22; color: white; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        button:active { transform: scale(0.98); }
-        input, select { background-color: #444; color: white; }
-        .btn-verde { background-color: #27ae60; }
-        .btn-cinza { background-color: #7f8c8d; }
+        button { width: 100%; padding: 15px; margin-top: 10px; border-radius: 8px; border: none; font-size: 16px; background-color: #e67e22; color: white; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; background-color: #444; color: white; border: none; }
         .grid-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
-        .cartao-menu { padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-weight: bold; }
-        .grid-salao { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
-        .card-mesa { background-color: #333; padding: 15px; border-radius: 8px; border-left: 5px solid #555; cursor: pointer; position: relative; }
-        .mesa-ocupada { border-left-color: #2980b9; } .mesa-delivery { border-left-color: #27ae60; }
-        .card-produto { background-color: #333; padding: 10px; border-radius: 8px; text-align: center; cursor: pointer; border: 1px solid #444; font-size: 14px; }
+        .cartao-menu { padding: 20px; border-radius: 10px; text-align: center; background-color: #333; height: 100px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        
+        /* ÁREA DE ERRO (NOVO) */
+        #boxErro { background-color: #c0392b; color: white; padding: 15px; border-radius: 8px; margin-top: 20px; display: none; font-family: monospace; }
     </style>
 </head>
 <body>
 
     <div id="telaLogin" class="tela" style="display: block;">
-        <h2>Conectando à Nuvem... ☁️</h2>
-        <p id="statusConexao" style="text-align: center; color: #aaa;">Aguarde...</p>
+        <h2>Iniciando Sistema...</h2>
+        <p id="statusConexao" style="text-align: center; color: #aaa;">Carregando configurações...</p>
+        
+        <div id="boxErro"></div>
+
         <div id="areaLogin" style="display:none;">
             <select id="selectUsuario">
                 <option value="Admin">Gabriel (Admin)</option>
@@ -40,57 +38,20 @@
     <div id="telaHub" class="tela">
         <div style="text-align: center;">Olá, <strong id="nomeUsuarioDisplay" style="color:#e67e22">...</strong></div>
         <div class="grid-menu">
-            <div class="cartao-menu" style="background-color: #27ae60;" onclick="window.abrirTelaPedido()">📝 Novo Pedido</div>
-            <div class="cartao-menu" style="background-color: #2980b9;" onclick="window.abrirSalao()">🍽️ Salão (Ao Vivo)</div>
+            <div class="cartao-menu" onclick="window.alert('Pedido teste')">📝 Pedido Teste</div>
+            <div class="cartao-menu" onclick="window.alert('Salão teste')">🍽️ Salão Teste</div>
         </div>
-        <div style="text-align: center; margin-top: 15px;"><small onclick="location.reload()">Sair</small></div>
-    </div>
-
-    <div id="telaPedido" class="tela">
-        <h3>Novo Pedido</h3>
-        <div style="display: flex; gap: 10px;">
-            <select id="tipoPedido">
-                <option value="Mesa">Mesa</option>
-                <option value="Retirada">Retirada</option>
-                <option value="Entrega">Delivery</option>
-            </select>
-            <input type="text" id="identificacaoPedido" placeholder="Nº Mesa ou Nome">
-        </div>
-
-        <div id="gridProdutos" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; max-height: 250px; overflow-y: auto;">
-            <div class="card-produto" onclick="window.addCarrinho('Cerveja', 15)">Cerveja (R$ 15)</div>
-            <div class="card-produto" onclick="window.addCarrinho('Refri', 6)">Refri (R$ 6)</div>
-            <div class="card-produto" onclick="window.addCarrinho('Prato Feito', 25)">Prato Feito (R$ 25)</div>
-            <div class="card-produto" onclick="window.addCarrinho('Picanha', 65)">Picanha (R$ 65)</div>
-        </div>
-
-        <div style="background-color: #222; margin-top: 10px; padding: 10px; border-radius: 8px;">
-            <div id="listaCarrinho"></div>
-            <div style="text-align: right; color:#2ecc71; font-weight:bold;" id="totalPedido">R$ 0,00</div>
-        </div>
-
-        <button class="btn-verde" onclick="window.enviarPedidoFirebase()">☁️ ENVIAR PARA NUVEM</button>
-        <button class="btn-cinza" onclick="window.voltarHub()">Cancelar</button>
-    </div>
-
-    <div id="telaSalao" class="tela">
-        <h3>Pedidos em Tempo Real 📡</h3>
-        <p style="text-align: center; font-size: 12px; color: #aaa;">Sincronizado via Google Cloud</p>
-        
-        <div id="gridSalao" class="grid-salao">
-            <div style="text-align:center; grid-column: span 2;">Carregando pedidos...</div>
-        </div>
-
-        <button class="btn-cinza" onclick="window.voltarHub()" style="margin-top: 20px;">Voltar</button>
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-        import { getDatabase, ref, push, set, onValue, remove } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        // TENTA RODAR O CÓDIGO E PEGA O ERRO SE FALHAR
+        try {
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+            import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
 
-        // 👇👇👇 É AQUI QUE VOCÊ VAI COLAR O CÓDIGO DO GOOGLE 👇👇👇
-        const firebaseConfig = {
-            // Import the functions you need from the SDKs you need
+            // 👇👇👇 COLE SUAS CHAVES COM CUIDADO AQUI 👇👇👇
+            const firebaseConfig = {
+                // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -106,114 +67,33 @@ const firebaseConfig = {
   messagingSenderId: "703596702536",
   appId: "1:703596702536:web:fa284a82ad2c7ba3cc617d",
   measurementId: "G-T1W8Z0VQ3X"
-};
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
-        };
-        // 👆👆👆 SUBSTITUA O BLOCO ACIMA PELO SEU CÓDIGO 👆👆👆
+            };
+            // 👆👆👆 O ERRO GERALMENTE ESTÁ ACIMA 👆👆👆
 
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
+            const app = initializeApp(firebaseConfig);
+            const db = getDatabase(app);
 
-        document.getElementById('statusConexao').innerText = "✅ Conectado ao Google Cloud!";
-        document.getElementById('areaLogin').style.display = 'block';
+            // Se chegou aqui, funcionou!
+            document.getElementById('statusConexao').innerText = "✅ Conectado com Sucesso!";
+            document.getElementById('statusConexao').style.color = "#2ecc71";
+            document.getElementById('areaLogin').style.display = 'block';
 
-        let carrinho = [];
-        let usuarioAtual = "";
-
-        window.fazerLogin = function() {
-            usuarioAtual = document.getElementById('selectUsuario').value;
-            document.getElementById('nomeUsuarioDisplay').innerText = usuarioAtual;
-            mostrarTela('telaHub');
-        }
-
-        window.abrirTelaPedido = function() {
-            carrinho = [];
-            atualizarCarrinhoVisual();
-            mostrarTela('telaPedido');
-        }
-
-        window.voltarHub = function() { mostrarTela('telaHub'); }
-        window.abrirSalao = function() { mostrarTela('telaSalao'); }
-
-        window.addCarrinho = function(nome, preco) {
-            carrinho.push({ nome, preco });
-            atualizarCarrinhoVisual();
-        }
-
-        function atualizarCarrinhoVisual() {
-            const div = document.getElementById('listaCarrinho');
-            let total = 0;
-            div.innerHTML = carrinho.map(i => {
-                total += i.preco;
-                return `<div>${i.nome} - R$ ${i.preco}</div>`;
-            }).join('');
-            document.getElementById('totalPedido').innerText = `R$ ${total.toFixed(2)}`;
-        }
-
-        window.enviarPedidoFirebase = function() {
-            const iden = document.getElementById('identificacaoPedido').value;
-            const tipo = document.getElementById('tipoPedido').value;
-            
-            if(!iden || carrinho.length === 0) return alert("Preencha o pedido!");
-
-            const pedidosRef = ref(db, 'pedidos');
-            const novoPedidoRef = push(pedidosRef);
-            
-            set(novoPedidoRef, {
-                identificacao: iden,
-                tipo: tipo,
-                itens: carrinho,
-                total: carrinho.reduce((a, b) => a + b.preco, 0),
-                status: 'Aberto',
-                hora: new Date().toLocaleTimeString(),
-                quemPediu: usuarioAtual
-            }).then(() => {
-                alert("Pedido Enviado para a Nuvem! 🚀");
-                window.voltarHub();
-            }).catch((erro) => {
-                alert("Erro ao salvar: " + erro.message);
-            });
-        }
-
-        const listaPedidosRef = ref(db, 'pedidos');
-        
-        onValue(listaPedidosRef, (snapshot) => {
-            const dados = snapshot.val();
-            const grid = document.getElementById('gridSalao');
-            grid.innerHTML = '';
-
-            if (!dados) {
-                grid.innerHTML = '<div style="text-align:center; width:100%">Sem pedidos.</div>';
-                return;
+            window.fazerLogin = function() {
+                const user = document.getElementById('selectUsuario').value;
+                document.getElementById('nomeUsuarioDisplay').innerText = user;
+                document.getElementById('telaLogin').style.display = 'none';
+                document.getElementById('telaHub').style.display = 'block';
             }
 
-            Object.entries(dados).forEach(([id, pedido]) => {
-                if (pedido.status === 'Aberto') {
-                    const div = document.createElement('div');
-                    div.className = `card-mesa ${pedido.tipo === 'Entrega' ? 'mesa-delivery' : 'mesa-ocupada'}`;
-                    div.innerHTML = `
-                        <div style="font-weight:bold">${pedido.identificacao}</div>
-                        <span class="tag-tempo">${pedido.hora}</span>
-                        <div class="tag-valor">R$ ${pedido.total}</div>
-                        <button onclick="window.finalizarPedido('${id}')" style="margin-top:5px; background:#444; font-size:12px; padding:5px;">✅ Finalizar</button>
-                    `;
-                    grid.appendChild(div);
-                }
-            });
-        });
-
-        window.finalizarPedido = function(idPedido) {
-            if(confirm("Fechar este pedido?")) {
-                remove(ref(db, 'pedidos/' + idPedido));
-            }
-        }
-
-        function mostrarTela(id) {
-            document.querySelectorAll('.tela').forEach(t => t.style.display = 'none');
-            document.getElementById(id).style.display = 'block';
+        } catch (erro) {
+            // SE DER ERRO, MOSTRA NA TELA VERMELHA
+            document.getElementById('statusConexao').innerText = "❌ ERRO NO CÓDIGO!";
+            document.getElementById('boxErro').style.display = 'block';
+            document.getElementById('boxErro').innerHTML = "<b>O que deu errado:</b><br>" + erro.message + "<br><br>Verifique se você não apagou uma aspas ou vírgula no firebaseConfig.";
         }
     </script>
 </body>
